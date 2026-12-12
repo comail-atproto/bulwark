@@ -277,7 +277,7 @@ describe('resolveBlockSetting', () => {
 
 describe('the sync scheduler with several accounts', () => {
   beforeEach(() => {
-    vi.useFakeTimers();
+    vi.useFakeTimers({ now: NOW });
     resetVacationCalendarSync();
     useSettingsStore.setState({ vacationBlockCalendar: true, vacationCalendarBlocks: {} });
   });

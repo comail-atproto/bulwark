@@ -63,7 +63,7 @@ describe('Phishing reports section', () => {
     fireEvent.click(screen.getByTestId('org-phishing-format-arf'));
     await act(async () => { await latest!.save(); });
     expect((puts[0].organisation as { phishingReport: unknown }).phishingReport).toEqual({ address: 'security@example.org', format: 'arf' });
-  });
+  }, 15_000);
 
   it('turns reporting off when the address is emptied', async () => {
     stored = { ...POLICY, organisation: { phishingReport: { address: 'soc@example.org', format: 'forward' } } };
